@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Penjualan</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background-color: #457794;
+}
+
+header {
+  background: linear-gradient(90deg,#2b7aa0 0%, #74c0c7 100%);
+  color: #fff;
+  padding: 28px 20px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  border-bottom-left-radius: 18px;
+  border-bottom-right-radius: 18px;
+}
+
+.header-inner { display:flex; align-items:center; gap:14px; justify-content:center; }
+.logo {
+  width:68px; height:68px; border-radius:50%; background: radial-gradient(circle at 30% 20%, #ffd27a, #ff8a00);
+  display:flex; align-items:center; justify-content:center; font-weight:700; color:#fff; font-size:20px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+}
+.header-text h1 { margin:0; font-size:28px; letter-spacing:1px; text-shadow:0 2px 6px rgba(0,0,0,0.12); }
+.subtitle { margin:4px 0 0; opacity:0.95; font-size:14px; }
+
+.produk {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px;
+}
+
+.produk { align-content: flex-start; }
+
+.card { align-self: flex-start; }
+
+.card {
+  background: rgb(95, 129, 173);
+  flex: 0 1 calc(20% - 20px);
+  min-width: 160px;
+  max-width: 220px;
+  padding: 15px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.card img{
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.card h3 {
+  margin: 10px 0 6px;
+  font-size: 16px;
+  color: #fff;
+  text-transform: capitalize;
+}
+
+.card p, .card .discount, .card .price, .note {
+  margin: 4px 0;
+  color: #fff;
+}
+.card .price { font-weight: bold; }
+
+.btn {
+  display: inline-block;
+  background: linear-gradient(135deg,#ff8a00,#da1b60);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  border: none;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.18);
+  transition: transform .12s ease, box-shadow .12s ease;
+  cursor: pointer;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+footer {
+  text-align: center;
+  padding: 12px;
+  color: #fff;
+}
+
+.note {
+  font-size: 12px;
+  color: rgba(255,255,255,0.9);
+  margin-top: 8px;
+}
+
+.cart-btn { position: fixed; top: 16px; right: 16px; z-index: 1200; padding: 10px 14px; border-radius: 999px; }
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  body {
+    background-color: #457794;
+  }
+
+  header {
+    padding: 20px 15px;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+  }
+
+  .header-inner {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .logo {
+    width: 56px;
+    height: 56px;
+    font-size: 18px;
+  }
+
+  .header-text h1 {
+    font-size: 22px;
+    letter-spacing: 0.5px;
+  }
+
+  .subtitle {
+    font-size: 12px;
+  }
+
+  .produk {
+    gap: 15px;
+    padding: 15px;
+    flex-wrap: wrap;
+  }
+
+  .card {
+    flex: 0 1 calc(50% - 8px);
+    min-width: 140px;
+    max-width: none;
+    padding: 12px;
+  }
+
+  .card img {
+    height: 140px;
+  }
+
+  .card h3 {
+    font-size: 14px;
+    margin: 8px 0 4px;
+  }
+
+  .card p, .card .discount, .card .price, .note {
+    font-size: 13px;
+  }
+
+  .btn {
+    padding: 10px 16px;
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .note {
+    font-size: 11px;
+  }
+
+  .cart-btn {
+    top: 12px;
+    right: 12px;
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+
+  footer {
+    padding: 10px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  header {
+    padding: 16px 12px;
+  }
+
+  .header-inner {
+    gap: 8px;
+  }
+
+  .logo {
+    width: 48px;
+    height: 48px;
+    font-size: 16px;
+  }
+
+  .header-text h1 {
+    font-size: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  .subtitle {
+    font-size: 11px;
+  }
+
+  .produk {
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .card {
+    flex: 0 1 100%;
+    min-width: auto;
+    padding: 12px;
+  }
+
+  .card img {
+    height: 160px;
+  }
+
+  .card h3 {
+    font-size: 15px;
+    margin: 8px 0 4px;
+  }
+
+  .card p, .card .discount, .card .price, .note {
+    font-size: 12px;
+  }
+
+  .btn {
+    padding: 10px 14px;
+    font-size: 14px;
+    width: 100%;
+  }
+
+  .note {
+    font-size: 11px;
+    margin-top: 6px;
+  }
+
+  .cart-btn {
+    top: 10px;
+    right: 10px;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  footer {
+    padding: 8px;
+    font-size: 11px;
+  }
+}
+
+@media (min-width: 769px) {
+  .card {
+    flex: 0 1 calc(20% - 16px);
+  }
+}
+  </style>
+  <script>
+    // Array untuk menyimpan keranjang
+    let cart = [];
+
+    function addToCart(nama, harga) {
+        cart.push({ nama: nama, harga: harga });
+        alert(nama + " berhasil ditambahkan ke keranjang 🛒");
+        console.log(cart);
+    }
+
+    function lihatKeranjang() {
+        let isi = "ISI KERANJANG:\n\n";
+        cart.forEach((item, index) => {
+            isi += `${index + 1}. ${item.nama} - Rp ${item.harga}\n`;
+        });
+        alert(isi);
+    }
+  </script>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">GS</div>
+    <div class="header-text">
+      <h1>GARDEN STORE</h1>
+      <p class="subtitle">Menjual berbagai produk pilihan</p>
+    </div>
+  </div>
+</header>
+
+<button onclick="lihatKeranjang()" class="btn cart-btn">Lihat Keranjang</button>
+
+<main class="produk">
+  <div class="card">
+    <img src="https://i.pinimg.com/736x/10/83/3e/10833ed8f4d43b7a45e09bb2e3c353dc.jpg" alt="sepatu">
+    <h3>sepatu sneakers</h3>
+    <p>Rp 900.000</p>
+    <div class="discount">diskon 25%</div>
+    <div class="price">Rp 675.000</div>
+    <a href="#" class="btn" onclick="addToCart('sepatu sneakers',675000); return false;">Beli</a>
+    <div class="note">apabila barang tidak sesuai, boleh dikembalikan.</div>
+  </div>
+
+  <div class="card">
+    <img src="https://i.pinimg.com/1200x/d0/63/e0/d063e055a4ab2f2f133ffaafecd8a2ee.jpg" alt="kaos">
+    <h3>kaos polos</h3>
+    <p>Rp 200.000</p>
+    <div class="discount">diskon 10%</div>
+    <div class="price">Rp 180.000</div>
+    <a href="#" class="btn" onclick="addToCart('kaos polos',180000); return false;">Beli</a>
+    <div class="note">apabila barang tidak sesuai, dapat dikembalikan.</div>
+  </div>
+
+  <div class="card">
+    <img src="https://i.pinimg.com/1200x/5e/93/c3/5e93c353fc010efda198b71b76c282ce.jpg" alt="jaket">
+    <h3>jaket hoodie</h3>
+    <p>Rp 180.000</p>
+    <div class="discount">diskon 15%</div>
+    <div class="price">Rp 153.000</div>
+    <a href="#" class="btn" onclick="addToCart('jaket hoodie',153000); return false;">Beli</a>
+    <div class="note">apabila barang tidak sesuai, dapat dikembalikan.</div>
+  </div>
+
+  <div class="card">
+    <img src="https://i.pinimg.com/1200x/6d/98/fa/6d98fa69d70920e3a00604109c48632b.jpg" alt="celana">
+    <h3>celana cargo</h3>
+    <p>Rp 350.000</p>
+    <div class="discount">diskon 5%</div>
+    <div class="price">Rp 332.500</div>
+    <a href="#" class="btn" onclick="addToCart('celana cargo',332500); return false;">Beli</a>
+    <div class="note">apabila barang tidak sesuai, boleh dikembalikan.</div>
+  </div>
+
+  <div class="card">
+    <img src="https://i.pinimg.com/1200x/37/a8/ae/37a8ae2095512429d5d0ffa5d8675378.jpg" alt="jam">
+    <h3>jam tangan</h3>
+    <p>Rp 600.000</p>
+    <div class="discount">diskon 20%</div>
+    <div class="price">Rp 480.000</div>
+    <a href="#" class="btn" onclick="addToCart('jam tangan',480000); return false;">Beli</a>
+    <div class="note">apabila barang tidak sesuai, boleh dikembalikan.</div>
+  </div>
+</main>
+<footer>
+    <p>© 2026 OnlineStore Ayunda Azura</p>
+</footer>
+
+</body>
+</html>
